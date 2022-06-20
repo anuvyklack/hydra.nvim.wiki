@@ -2,7 +2,7 @@ Here you are welcome to share your hydras!
 
 ## Windows managment
 
-![Screenshot from 2022-06-20 18-16-19](https://user-images.githubusercontent.com/13056013/174650402-f8e64821-e946-459d-8e0c-b63176271c46.png)
+<img width="600" src="https://user-images.githubusercontent.com/13056013/174650402-f8e64821-e946-459d-8e0c-b63176271c46.png">
 
 For this hydra you need next plugins:
 - [BufExplorer](https://github.com/jlanzarotta/bufexplorer)
