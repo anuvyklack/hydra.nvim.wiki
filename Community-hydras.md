@@ -1,10 +1,10 @@
 Here you are welcome to share your hydras!
 
-## Windows managment
+## Windows management
 
 <img width="600" src="https://user-images.githubusercontent.com/13056013/174650402-f8e64821-e946-459d-8e0c-b63176271c46.png">
 
-For this hydra you need next plugins:
+For this hydra you need this plugins:
 - [BufExplorer](https://github.com/jlanzarotta/bufexplorer)
 - [WinShift.nvim](https://github.com/sindrets/winshift.nvim)
 
