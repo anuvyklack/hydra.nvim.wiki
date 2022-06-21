@@ -11,12 +11,12 @@ For this hydra you need these plugins:
 ```lua
 Hydra({
    hint = [[
- ^^^^^^     Move    ^^^^^^    ^^     Split         ^^^^    Size
- ^^^^^^-------------^^^^^^    ^^---------------    ^^^^-------------
+ ^^^^^^     Move     ^^^^^^   ^^     Split         ^^^^    Size
+ ^^^^^^--------------^^^^^^   ^^---------------    ^^^^------------- 
  ^ ^ _k_ ^ ^   ^ ^ _K_ ^ ^    _s_: horizontally    _+_ _-_: height
  _h_ ^ ^ _l_   _H_ ^ ^ _L_    _v_: vertically      _>_ _<_: width
  ^ ^ _j_ ^ ^   ^ ^ _J_ ^ ^    _q_: close           ^ _=_ ^: equalize
- focus ^^^^^^  window
+ focus^^^^^^   window^^^^^^
  ^ ^ ^ ^ ^ ^   ^ ^ ^ ^ ^ ^    _b_: choose buffer   ^ ^ ^ ^    _<Esc>_
 ]],
    config = {
