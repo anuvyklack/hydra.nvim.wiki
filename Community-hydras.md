@@ -20,6 +20,7 @@ Hydra({
  ^ ^ ^ ^ ^ ^   ^ ^ ^ ^ ^ ^    _b_: choose buffer   ^ ^ ^ ^    _<Esc>_
 ]],
    config = {
+      timeout = 4000,
       hint = {
          border = 'rounded'
       }
