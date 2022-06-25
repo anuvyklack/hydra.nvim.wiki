@@ -60,7 +60,6 @@ Hydra({
 <img width="800" src="https://user-images.githubusercontent.com/13056013/175615004-8d1a80eb-8f18-4a1c-8d63-5db771f49614.png">
 
 ```lua
-local telescope = require('telescope')
 local function cmd(command)
    return table.concat({ '<cmd>', command, '<CR>' })
 end
