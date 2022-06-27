@@ -2,55 +2,59 @@ Here you are welcome to share your hydras!
 
 ## Windows management
 
-<img width="600" src="https://user-images.githubusercontent.com/13056013/174650402-f8e64821-e946-459d-8e0c-b63176271c46.png">
+<img width="600" src="https://user-images.githubusercontent.com/13056013/176027651-aebfd6e6-d4dd-4239-a5f1-462e584ca3d4.png">
 
 For this hydra you need these plugins:
 - [BufExplorer](https://github.com/jlanzarotta/bufexplorer)
 - [WinShift.nvim](https://github.com/sindrets/winshift.nvim)
+- [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
 
 ```lua
 Hydra({
    hint = [[
- ^^^^^^     Move     ^^^^^^   ^^     Split         ^^^^    Size
- ^^^^^^--------------^^^^^^   ^^---------------    ^^^^------------- 
- ^ ^ _k_ ^ ^   ^ ^ _K_ ^ ^    _s_: horizontally    _+_ _-_: height
- _h_ ^ ^ _l_   _H_ ^ ^ _L_    _v_: vertically      _>_ _<_: width
- ^ ^ _j_ ^ ^   ^ ^ _J_ ^ ^    _q_: close           ^ _=_ ^: equalize
- focus^^^^^^   window^^^^^^
- ^ ^ ^ ^ ^ ^   ^ ^ ^ ^ ^ ^    _b_: choose buffer   ^ ^ ^ ^    _<Esc>_
-]],
+ ^^^^^^     Move     ^^^^^^   ^^    Size   ^^   ^^     Split
+ ^^^^^^--------------^^^^^^   ^^-----------^^   ^^---------------
+ ^ ^ _k_ ^ ^   ^ ^ _K_ ^ ^    ^   _<C-k>_   ^   _s_: horizontally
+ _h_ ^ ^ _l_   _H_ ^ ^ _L_    _<C-h>_ _<C-l>_   _v_: vertically
+ ^ ^ _j_ ^ ^   ^ ^ _J_ ^ ^    ^   _<C-j>_   ^   _q_: close
+ focus^^^^^^   window^^^^^^   ^_=_: equalize    ^ ^
+ ^ ^ ^ ^ ^ ^   ^ ^ ^ ^ ^ ^    ^^ ^          ^   _b_: choose buffer 
+]]
+   name = 'WINDOWS',
+   hint = hint,
    config = {
       timeout = 4000,
       hint = {
-         border = 'rounded'
+         border = 'rounded',
+         position = 'top'
       }
    },
    mode = 'n',
    body = '<C-w>',
    heads = {
-      -- Move focus
       { 'h', '<C-w>h' },
       { 'j', '<C-w>j' },
-      { 'k', '<C-w>k' },
+      { 'k', [[<cmd>try | wincmd k | catch /^Vim\%((\a\+)\)\=:E11:/ | close | endtry<CR>]] },
       { 'l', '<C-w>l' },
-      -- Move window
+
       { 'H', '<Cmd>WinShift left<CR>' },
       { 'J', '<Cmd>WinShift down<CR>' },
       { 'K', '<Cmd>WinShift up<CR>' },
       { 'L', '<Cmd>WinShift right<CR>' },
-      -- Split
+
       { 's', '<C-w>s' },
       { 'v', '<C-w>v' },
-      { 'q', '<Cmd>try | close | catch | endtry<CR>', { desc = 'close window' } },
-      -- Size
-      { '+', '<C-w>+' },
-      { '-', '<C-w>-' },
-      { '>', '2<C-w>>', { desc = 'increase width' } },
-      { '<', '2<C-w><', { desc = 'decrease width' } },
+
+      { '<C-h>', function() splits.resize_left(2)  end },
+      { '<C-j>', function() splits.resize_down(2)  end },
+      { '<C-k>', function() splits.resize_up(2)    end },
+      { '<C-l>', function() splits.resize_right(2) end },
       { '=', '<C-w>=', { desc = 'equalize'} },
-      --
+
       { 'b', '<Cmd>BufExplorer<CR>', { exit = true, desc = 'choose buffer' } },
-      { '<Esc>', nil,  { exit = true }}
+      { 'q', [[<Cmd>try | close | catch /^Vim\%((\a\+)\)\=:E444:/ | endtry<CR>]],
+                                                     { desc = 'close window' } },
+      { '<Esc>', nil,  { exit = true, desc = false }}
    }
 })
 ```
