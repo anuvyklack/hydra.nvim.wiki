@@ -22,7 +22,7 @@ Hydra({
  ^ ^ _j_ ^ ^   ^ ^ _J_ ^ ^    ^   _<C-j>_   ^   _q_: close
  focus^^^^^^   window^^^^^^   ^_=_: equalize    ^ ^
  ^ ^ ^ ^ ^ ^   ^ ^ ^ ^ ^ ^    ^^ ^          ^   _b_: choose buffer 
-]]
+]],
    name = 'WINDOWS',
    hint = hint,
    config = {
