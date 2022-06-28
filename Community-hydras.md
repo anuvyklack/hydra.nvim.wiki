@@ -10,6 +10,9 @@ For this hydra you need these plugins:
 - [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
 
 ```lua
+local Hydra = require('hydra')
+local splits = require('smart-splits')
+
 Hydra({
    hint = [[
  ^^^^^^     Move     ^^^^^^   ^^    Size   ^^   ^^     Split
