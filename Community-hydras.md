@@ -42,7 +42,7 @@ do
             end, { desc = 'move' } },
          { 'c', function()
                vim.cmd 'BufferClose'
-               vim.wait(150, function() vim.cmd 'redraw' end, 30, false)
+               vim.wait(200, function() vim.cmd 'redraw' end, 30, false)
             end, { desc = 'close' } },
 
          { 'b',  cmd 'BufExplorer', { exit = true, desc = 'Explorer' } },
