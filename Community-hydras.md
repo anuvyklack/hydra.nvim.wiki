@@ -31,7 +31,7 @@ do
          { 'h', cmd 'BufferPrevious' },
          { 'l', cmd 'BufferNext', { desc = 'choose' } },
 
-         -- Execute async functions synchronously to preserve the animation.
+         -- Execute async functions synchronously to preserve animation.
          { 'H', function()
                vim.cmd 'BufferMovePrevious'
                vim.wait(200, function() vim.cmd 'redraw' end, 30, false)
