@@ -63,7 +63,7 @@ do
       end
    end
 
-   keymap.set(n, 'gb', choose_buffer)
+   keymap.set('n', 'gb', choose_buffer)
 
    Hydra({
       name = 'WINDOWS',
