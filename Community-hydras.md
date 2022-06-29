@@ -14,6 +14,10 @@ For this hydras you need next plugins:
 - [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
 
 ```lua
+local function cmd(command)
+   return table.concat({ '<Cmd>', command, '<CR>' })
+end
+
 do
    local hydra_available, Hydra = pcall(require, "hydra")
    local barbar_available, _ = pcall(require, 'bufferline')
