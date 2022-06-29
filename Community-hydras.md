@@ -40,6 +40,7 @@ do
                vim.cmd 'BufferMoveNext'
                vim.wait(200, function() vim.cmd 'redraw' end, 30, false)
             end, { desc = 'move' } },
+         { 'p',  cmd 'BufferPin', { desc = 'pin' } },
          { 'c', function()
                vim.cmd 'BufferClose'
                vim.wait(200, function() vim.cmd 'redraw' end, 30, false)
