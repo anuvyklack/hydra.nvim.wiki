@@ -14,8 +14,8 @@ For this hydras you need next plugins:
 - [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
 
 ```lua
-local Hydra = prequire("hydra")
-local splits = prequire('smart-splits')
+local Hydra = require("hydra")
+local splits = require('smart-splits')
 
 local function cmd(command)
    return table.concat({ '<Cmd>', command, '<CR>' })
