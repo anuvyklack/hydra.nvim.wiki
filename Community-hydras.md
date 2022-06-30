@@ -81,13 +81,13 @@ Hydra({
    heads = {
       { 'h', '<C-w>h' },
       { 'j', '<C-w>j' },
-      { 'k', [[<cmd>try | wincmd k | catch /^Vim\%((\a\+)\)\=:E11:/ | close | endtry<CR>]] },
+      { 'k', cmd [[try | wincmd k | catch /^Vim\%((\a\+)\)\=:E11:/ | close | endtry]] },
       { 'l', '<C-w>l' },
 
-      { 'H', '<Cmd>WinShift left<CR>' },
-      { 'J', '<Cmd>WinShift down<CR>' },
-      { 'K', '<Cmd>WinShift up<CR>' },
-      { 'L', '<Cmd>WinShift right<CR>' },
+      { 'H', cmd 'WinShift left' },
+      { 'J', cmd 'WinShift down' },
+      { 'K', cmd 'WinShift up' },
+      { 'L', cmd 'WinShift right' },
 
       { '<C-h>', function() splits.resize_left(2)  end },
       { '<C-j>', function() splits.resize_down(2)  end },
@@ -98,8 +98,9 @@ Hydra({
       { 's', '<C-w>s' },
       { 'v', '<C-w>v' },
       { 'b', choose_buffer, { exit = true, desc = 'choose buffer' } },
-      { 'q', [[<Cmd>try | close | catch /^Vim\%((\a\+)\)\=:E444:/ | endtry<CR>]],
+      { 'q', cmd [[try | close | catch /^Vim\%((\a\+)\)\=:E444:/ | endtry]],
       { '<Esc>', nil,  { exit = true, desc = false }}
    }
 })
+
 ```
