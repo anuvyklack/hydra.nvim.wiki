@@ -2,6 +2,13 @@
 
 ![](https://user-images.githubusercontent.com/13056013/179405927-98ff7a07-4b20-4a54-b481-bca736f716c5.png)
 
+For this hydras you need next plugins:
+
+- [barbar.nvim ](https://github.com/romgrk/barbar.nvim)
+- [BufExplorer](https://github.com/jlanzarotta/bufexplorer)
+- [WinShift.nvim](https://github.com/sindrets/winshift.nvim)
+- [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
+
 ```lua
 local Hydra = require('hydra')
 
