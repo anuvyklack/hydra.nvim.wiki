@@ -11,6 +11,7 @@ For this hydras you need next plugins:
 
 ```lua
 local Hydra = require('hydra')
+local splits = require('smart-splits')
 
 local function cmd(command)
    return table.concat({ '<Cmd>', command, '<CR>' })
@@ -61,8 +62,6 @@ local window_hint = [[
  ^ ^ ^ ^ ^ ^  ^ ^ ^ ^ ^ ^   ^^ ^          ^   _o_: remain only
  _b_: choose buffer
 ]]
-
-local splits = prequire('smart-splits')
 
 Hydra({
    name = 'Windows',
