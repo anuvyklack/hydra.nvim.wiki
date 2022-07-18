@@ -77,7 +77,7 @@ Hydra({
 ## Red, amaranth and teal colors
 
 If you want to use this hydra with other colors, then code should be sligthly
-changed.
+changed. This is need due to async nature of the Gitsigns plugin.
 
 The trick here is in `on_key` function, which is called after each head and make
 Neovim process other events.  The only drawback that `rhs` should be Lua
