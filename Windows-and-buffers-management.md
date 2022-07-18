@@ -8,6 +8,7 @@ For this hydras you need next plugins:
 - [BufExplorer](https://github.com/jlanzarotta/bufexplorer)
 - [WinShift.nvim](https://github.com/sindrets/winshift.nvim)
 - [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
+- [szw/vim-maximizer](https://github.com/szw/vim-maximizer)
 
 ```lua
 local Hydra = require('hydra')
