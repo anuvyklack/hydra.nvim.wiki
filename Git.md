@@ -138,7 +138,7 @@ Hydra({
       { 'u', gitsigns.undo_stage_hunk, { desc = 'undo last stage' } },
       { 'S', gitsigns.stage_buffer, { desc = 'stage buffer' } },
       { 'p', gitsigns.preview_hunk, { desc = 'preview hunk' } },
-      { 'd', function() gitsigns.toggle_deleted() end, { nowait = true, desc = 'toggle deleted' } },
+      { 'd', gitsigns.toggle_deleted, { nowait = true, desc = 'toggle deleted' } },
       { 'b', gitsigns.blame_line, { desc = 'blame' } },
       { 'B', function() gitsigns.blame_line{ full = true } end, { desc = 'blame show full' } },
       { '/', gitsigns.show, { exit = true, desc = 'show base file' } }, -- show the base of the file
