@@ -142,7 +142,7 @@ Hydra({
       { 'b', gitsigns.blame_line, { desc = 'blame' } },
       { 'B', function() gitsigns.blame_line{ full = true } end, { desc = 'blame show full' } },
       { '/', gitsigns.show, { exit = true, desc = 'show base file' } }, -- show the base of the file
-      { '<Enter>', '<Cmd>Neogit<CR>', { exit = 'after', desc = 'Neogit' } },
+      { '<Enter>', function() vim.cmd('Neogit') end, { exit = 'after', desc = 'Neogit' } },
       { 'q', nil, { exit = true, nowait = true, desc = 'exit' } },
    }
 })
