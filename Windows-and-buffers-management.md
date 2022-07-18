@@ -51,7 +51,7 @@ local function choose_buffer()
    end
 end
 
-keymap.set('n', 'gb', choose_buffer)
+vim.keymap.set('n', 'gb', choose_buffer)
 
 local window_hint = [[
  ^^^^^^^^^^^^     Move      ^^    Size   ^^   ^^     Split
