@@ -17,7 +17,6 @@ Hydra({
       color = 'pink',
       invoke_on_body = true,
       hint = {
-         position = 'bottom',
          border = 'rounded'
       },
       on_enter = function()
