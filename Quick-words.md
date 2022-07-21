@@ -12,7 +12,7 @@ ignoring all other characters. This hydra makes "submode" for the "quick words".
 When you need it, you press `,` + any word motion and all word motions become
 "quick" while all other remains the same. Even operator mode is supported, so you can
 press `c,w` in normal mode to execute change on "quick word" and simultaneously enter
-the "quick words submode". `Esc' exit key is bind only in normal mode, so if you press
+the "quick words submode". `Esc` exit key is bind only in normal mode, so if you press
 it in visual mode, you will return to normal mode, but "quick workds submode" won't be
 exited.
 
