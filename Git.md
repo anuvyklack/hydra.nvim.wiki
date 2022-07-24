@@ -42,7 +42,7 @@ Hydra({
          local cursor_pos = vim.api.nvim_win_get_cursor(0)
          vim.cmd 'loadview'
          vim.api.nvim_win_set_cursor(0, cursor_pos)
-         vim.api.nvim_feedkeys('zv', '', false)
+         vim.api.nvim_input('zv')
          gitsigns.toggle_signs(false)
          gitsigns.toggle_linehl(false)
          gitsigns.toggle_deleted(false)
@@ -101,11 +101,16 @@ Hydra({
       },
       on_key = function() vim.wait(50) end,
       on_enter = function()
-         vim.cmd('silent! %foldopen!')
+         vim.cmd 'mkview'
+         vim.cmd 'silent! %foldopen!'
          gitsigns.toggle_signs(true)
          gitsigns.toggle_linehl(true)
       end,
       on_exit = function()
+         local cursor_pos = vim.api.nvim_win_get_cursor(0)
+         vim.cmd 'loadview'
+         vim.api.nvim_win_set_cursor(0, cursor_pos)
+         vim.api.nvim_input('zv')
          gitsigns.toggle_signs(false)
          gitsigns.toggle_linehl(false)
          gitsigns.toggle_deleted(false)
