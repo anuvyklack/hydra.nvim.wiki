@@ -14,9 +14,8 @@ For this hydras you need next plugins:
 local Hydra = require('hydra')
 local splits = require('smart-splits')
 
-local function cmd(command)
-   return table.concat({ '<Cmd>', command, '<CR>' })
-end
+local cmd = require('hydra.keymap-util').cmd
+local pcmd = require('hydra.keymap-util').pcmd
 
 local buffer_hydra = Hydra({
    name = 'Barbar',
@@ -79,7 +78,7 @@ Hydra({
    heads = {
       { 'h', '<C-w>h' },
       { 'j', '<C-w>j' },
-      { 'k', cmd [[try | wincmd k | catch /^Vim\%((\a\+)\)\=:E11:/ | close | endtry]] },
+      { 'k', pcmd('wincmd k', 'E11', 'close') },
       { 'l', '<C-w>l' },
 
       { 'H', cmd 'WinShift left' },
@@ -93,8 +92,10 @@ Hydra({
       { '<C-l>', function() splits.resize_right(2) end },
       { '=', '<C-w>=', { desc = 'equalize'} },
 
-      { 's', '<C-w>s' }, { '<C-s>', '<C-w><C-s>', { desc = false } },
-      { 'v', '<C-w>v' }, { '<C-v>', '<C-w><C-v>', { desc = false } },
+      { 's',     pcmd('split', 'E36') },
+      { '<C-s>', pcmd('split', 'E36'), { desc = false } },
+      { 'v',     pcmd('vsplit', 'E36') },
+      { '<C-v>', pcmd('vsplit', 'E36'), { desc = false } },
 
       { 'w',     '<C-w>w', { exit = true, desc = false } },
       { '<C-w>', '<C-w>w', { exit = true, desc = false } },
@@ -107,10 +108,10 @@ Hydra({
 
       { 'b', choose_buffer, { exit = true, desc = 'choose buffer' } },
 
-      { 'c', cmd [[try | close | catch /^Vim\%((\a\+)\)\=:E444:/ | endtry]] },
-      { 'q', cmd [[try | close | catch /^Vim\%((\a\+)\)\=:E444:/ | endtry]], { desc = 'close window' } },
-      { '<C-q>', cmd [[try | close | catch /^Vim\%((\a\+)\)\=:E444:/ | endtry]], { desc = false } },
-      { '<C-c>', cmd [[try | close | catch /^Vim\%((\a\+)\)\=:E444:/ | endtry]], { desc = false } },
+      { 'c',     pcmd('close', 'E444') },
+      { 'q',     pcmd('close', 'E444'), { desc = 'close window' } },
+      { '<C-c>', pcmd('close', 'E444'), { desc = false } },
+      { '<C-q>', pcmd('close', 'E444'), { desc = false } },
 
       { '<Esc>', nil,  { exit = true, desc = false }}
    }
