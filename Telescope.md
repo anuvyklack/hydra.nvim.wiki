@@ -8,10 +8,7 @@ You need this plugins:
 
 ```lua
 local Hydra = require('hydra')
-
-local function cmd(command)
-   return table.concat({ '<Cmd>', command, '<CR>' })
-end
+local cmd = require('hydra.keymap-util').cmd
 
 local hint = [[
                  _f_: files       _m_: marks
