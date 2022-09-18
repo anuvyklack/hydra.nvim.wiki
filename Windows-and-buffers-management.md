@@ -8,7 +8,7 @@ For this hydras you need next plugins:
 - [BufExplorer](https://github.com/jlanzarotta/bufexplorer)
 - [WinShift.nvim](https://github.com/sindrets/winshift.nvim)
 - [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
-- [szw/vim-maximizer](https://github.com/szw/vim-maximizer)
+- [anuvyklack/windows.nvim](https://github.com/anuvyklack/windows.nvim)
 
 ```lua
 local Hydra = require('hydra')
@@ -100,8 +100,8 @@ Hydra({
       { 'w',     '<C-w>w', { exit = true, desc = false } },
       { '<C-w>', '<C-w>w', { exit = true, desc = false } },
 
-      { 'z',     cmd 'MaximizerToggle!', { desc = 'maximize' } },
-      { '<C-z>', cmd 'MaximizerToggle!', { exit = true, desc = false } },
+      { 'z',     cmd 'WindowsMaximaze', { exit = true, desc = 'maximize' } },
+      { '<C-z>', cmd 'WindowsMaximaze', { exit = true, desc = false } },
 
       { 'o',     '<C-w>o', { exit = true, desc = 'remain only' } },
       { '<C-o>', '<C-w>o', { exit = true, desc = false } },
