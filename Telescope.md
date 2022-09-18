@@ -6,6 +6,12 @@ You need this plugins:
 - [Undotree](https://github.com/mbbill/undotree)
 - [marks.nvim](https://github.com/chentoast/marks.nvim)
 
+In terminal art [Unicode Symbols for Legacy Computing](https://en.wikipedia.org/wiki/Symbols_for_Legacy_Computing)
+are used.  They are available from Unicode 13. 
+In this screenshot, Kitty terminal is used, which allows using different fonts
+for different code points, with DejaVu Sans Mono for Unicode characters. and
+Inconsolata for ASCII code points.
+
 ```lua
 local Hydra = require('hydra')
 local cmd = require('hydra.keymap-util').cmd
@@ -56,3 +62,4 @@ Hydra({
    }
 })
 ```
+
