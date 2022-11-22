@@ -82,11 +82,16 @@ Hydra({
 ## Red, amaranth and teal colors
 
 If you want to use this hydra with other colors, then code should be sligthly
-changed. This is need due to async nature of the Gitsigns plugin.
+changed.
 
-The trick here is in `on_key` function, which is called after each head and make
-Neovim process other events.  The only drawback that `rhs` should be Lua
-function to make this trick work.
+Gitsigns woks asynchronously, and all hydras, except pink, from the Neovim point
+of view is a one big key mapping. So while you're in hydra state the event loop
+is occupied by hydra, and the only (known to me) way to temporary release it, is
+to use `vim.wait` function. See `:help vim.wait`.
+
+In the example below, we use `on_key` function to call `vim.wait` after every
+hydras head to make Neovim process other events.  The only drawback that `rhs`
+should be Lua function to make this trick work.
 
 ```lua
 Hydra({
